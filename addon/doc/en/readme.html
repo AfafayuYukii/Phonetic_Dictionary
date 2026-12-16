@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Phonetic Dictionary</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;line-height:1.5;max-width:60em;margin:2em;}pre,code{font-family:Consolas,monospace;}pre{white-space:pre-wrap;background:#f3f3f3;padding:.8em;}h1,h2,h3{line-height:1.2;}a{overflow-wrap:anywhere;}</style>
+</head><body>
+<h1>Phonetic Dictionary</h1>
+<p><strong>NVDA add-on for customizable character, punctuation, and capital-letter pronunciation</strong></p>
+<ul>
+<li><strong>Version:</strong> 1.0</li>
+<li><strong>Supported scripts:</strong> Latin, Cyrillic (Russian), and Georgian</li>
+<li><strong>License:</strong> GNU General Public License, version 2 only (GPL-2.0-only)</li>
+<li><strong>Copyright:</strong> Copyright (C) 2026 Yukii</li>
+</ul>
+<blockquote>Maintainer: Yukii. The package has been tested by the maintainer on NVDA 2026.1. If you are building or redistributing a modified version, preserve applicable copyright notices and verify compatibility with the NVDA version you use.</blockquote>
+<h2>Overview</h2>
+<p>Phonetic Dictionary adds a <strong>Phonetic Dictionary</strong> category to NVDA&#x27;s Settings dialog. It lets users customize the spoken descriptions of supported letters and configure language-specific pronunciations for capital letters and special characters.</p>
+<p>The add-on is intended for users who spell text or have NVDA announce individual characters in English, Russian, or Georgian.</p>
+<h2>Features</h2>
+<h3>Letter descriptions</h3>
+<p>The settings panel provides editable entries for:</p>
+<ul>
+<li>Latin letters <code>a</code>–<code>z</code> (English)</li>
+<li>Russian letters <code>а</code>–<code>я</code>, including <code>ё</code></li>
+<li>Georgian Mkhedruli letters</li>
+</ul>
+<p>Enter the word you want NVDA to speak for a letter. Leave the field empty to use NVDA&#x27;s normal character description. The panel displays reference/default descriptions beside the letters; these labels are not custom values unless you enter them.</p>
+<h3>Capital-letter prefixes</h3>
+<p>The panel has separate prefix fields for English, Russian, and Georgian. When NVDA&#x27;s spelling speech routine requests a capital cue for an individual uppercase character, the configured prefix is spoken before the character&#x27;s normal spelling output.</p>
+<p>Leave a language&#x27;s field empty to retain NVDA&#x27;s normal capital-letter behavior. The prefix is selected from the script of the character. If the script cannot be determined, the implementation falls back to English.</p>
+<h3>Special-character pronunciations</h3>
+<p>The panel provides a multiline replacement list for each language. Enter one mapping per line using:</p>
+<pre><code>!=exclamation mark
+?=question mark
+==equals
+space=space</code></pre>
+<p>The general format is <code>symbol=replacement</code>.</p>
+<ul>
+<li>Use <code>==replacement</code> to define the equals sign itself.</li>
+<li>Use <code>space=replacement</code> to define the space character.</li>
+<li>A symbol key must resolve to one character.</li>
+<li>The replacement is the text NVDA should speak for that symbol.</li>
+</ul>
+<p>These overrides are applied by the add-on&#x27;s individual-symbol processing hook, including character-by-character contexts. Whole-line symbol processing is intentionally left to NVDA&#x27;s normal symbol-level behavior; this add-on does <strong>not</strong> promise to replace punctuation in every whole-line reading mode.</p>
+<p>The language for a symbol is selected from the script detected in the text. If a symbol-processing call contains no recognizable script, the add-on uses the most recently detected symbol language; English is the initial fallback.</p>
+<h3>Reset</h3>
+<p>The <strong>Clear all custom pronunciations</strong> button clears the letter overrides, capital prefixes, and special-character mappings in the panel. NVDA&#x27;s normal behavior is then used where no custom value is configured.</p>
+<h2>Installation</h2>
+<p>1. Open NVDA&#x27;s Add-on Store or install the <code>.nvda-addon</code> package using NVDA. 2. Confirm the installation prompt. 3. Restart NVDA if requested. 4. Open NVDA Settings and select <strong>Phonetic Dictionary</strong>.</p>
+<h2>Configuration</h2>
+<p>Open <strong>NVDA Settings → Phonetic Dictionary</strong>.</p>
+<ul>
+<li>For letters, enter a custom spoken word in the field next to the letter.</li>
+<li>For capitals, enter the prefix to announce before a capital letter for each language.</li>
+<li>For special characters, enter one <code>symbol=replacement</code> mapping per line in the relevant language box.</li>
+<li>Leave a field blank to fall back to NVDA&#x27;s normal behavior.</li>
+<li>Select <strong>Clear all custom pronunciations</strong> to clear all custom entries in this panel.</li>
+</ul>
+<h2>Compatibility and limitations</h2>
+<ul>
+<li>The package manifest currently declares NVDA 2023.1 as the minimum version and 2026.1 as the last tested version. The maintainer reports testing this release with NVDA 2026.1.</li>
+<li>The add-on wraps NVDA character-description, symbol-processing, and spelling-speech functions. Changes to those internal NVDA APIs may affect compatibility with future NVDA releases.</li>
+<li>The symbol replacement feature operates through individual-symbol processing. Whole-line reading continues to use NVDA&#x27;s normal symbol-level processing, as described above.</li>
+<li>This documentation describes the source package inspected for version 1.0. Test the actual release package on a clean NVDA profile before publishing.</li>
+</ul>
+<h2>Troubleshooting</h2>
+<p>1. Confirm the add-on is enabled in NVDA&#x27;s Add-on Store. 2. Reopen NVDA Settings and verify that the Phonetic Dictionary category is present. 3. Check that the relevant custom field is not empty and that the mapping syntax is valid. 4. For a punctuation-only announcement, remember that the language comes from the most recently detected script, with English as the initial fallback. 5. If a problem persists, provide the NVDA version, add-on version, reproduction steps, and relevant NVDA log entries when reporting it.</p>
+<h2>Source code and license</h2>
+<p>The source code in this project is distributed under the GNU General Public License, version 2 only. The complete license text is provided in the repository-root <a href="COPYING.txt"><code>COPYING.txt</code></a> and is also included in each released <code>.nvda-addon</code> package. Copyright notices in source files identify the applicable contributors; do not remove or replace notices belonging to other contributors.</p>
+<h2>Support and contributions</h2>
+<ul>
+<li><strong>Maintainer:</strong> Yukii</li>
+<li><strong>Issue tracker:</strong> [https://github.com/AfafayuYukii/Phonetic_Dictionary/issues](https://github.com/AfafayuYukii/Phonetic-Dictionary/issues)</li>
+</ul>
+<p>Bug reports should include the NVDA version, add-on version, steps to reproduce, expected behavior, and actual behavior. Do not include private or sensitive information in public reports.</p>
+</body></html>
